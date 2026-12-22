@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light Editorial Paper & Ink */
+  --bg: #f9f8f6;
+  --surface: #ffffff;
+  --surface-hover: #f3f2ee;
+  --border: #e4e2dc;
+  --border-strong: #cfccc4;
+  --fg: #141619;
+  --fg-muted: #525866;
+  --fg-subtle: #6b7280;
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.12);
+  --btn-primary-bg: #141619;
+  --btn-primary-fg: #f9f8f6;
+  --btn-primary-hover: #272b30;
+
+  /* Emil Kowalski custom easing curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.dark {
+  /* Dark Graphite Engineering */
+  --bg: #0e1012;
+  --surface: #15181c;
+  --surface-hover: #1b1f25;
+  --border: #242930;
+  --border-strong: #343b45;
+  --fg: #f3f4f6;
+  --fg-muted: #9ca3af;
+  --fg-subtle: #788291;
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --btn-primary-bg: #f3f4f6;
+  --btn-primary-fg: #0e1012;
+  --btn-primary-hover: #e5e7eb;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-padding-top: 5.5rem;
+  }
+
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* Tactile press & restraint (emil-design-eng) */
+.btn-tactile {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+.card-interactive {
+  transition:
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.card-interactive:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card-interactive:hover,
+  .btn-tactile:active {
+    transform: none;
+  }
+}

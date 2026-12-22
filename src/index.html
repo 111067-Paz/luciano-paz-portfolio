@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <title>Luciano Paz — Desarrollador Full-Stack · Java / Spring Boot & Angular</title>
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Portafolio de Luciano Paz, Desarrollador Full-Stack (Java / Spring Boot & Angular) en Córdoba Capital, Argentina. Proyectos en equipo con arquitectura limpia, microservicios y código público verificable."
+  />
+  <meta name="author" content="Luciano Paz" />
+  <meta name="theme-color" content="#0E1012" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F9F8F6" media="(prefers-color-scheme: light)" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Luciano Paz — Desarrollador Full-Stack · Java / Spring Boot & Angular" />
+  <meta
+    property="og:description"
+    content="Aplicaciones web y microservicios en Java 21, Spring Boot y Angular moderno. Proyectos verificables: AulaQuest (Backoffice) y Pokémon TCG Fullstack."
+  />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Typography: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- FOUC-free theme initialization -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('lp-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'dark');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Structured Data (JSON-LD Person) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Luciano Paz",
+      "jobTitle": "Full-Stack Developer (Java / Spring Boot & Angular)",
+      "email": "mailto:pazluciano817@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Córdoba Capital",
+        "addressRegion": "Córdoba",
+        "addressCountry": "AR"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universidad Tecnológica Nacional — Facultad Regional Córdoba (UTN FRC)"
+      },
+      "sameAs": [
+        "https://github.com/111067-Paz",
+        "https://www.linkedin.com/in/luciano-paz-7b6234249/"
+      ],
+      "knowsAbout": [
+        "Java 21",
+        "Spring Boot",
+        "Angular",
+        "TypeScript",
+        "PostgreSQL",
+        "Microservices",
+        "Apache Kafka",
+        "Docker",
+        "CI/CD",
+        "Clean Architecture"
+      ]
+    }
+  </script>
+</head>
+<body class="bg-[var(--bg)] text-[var(--fg)] antialiased selection:bg-[var(--accent-soft)] selection:text-[var(--fg)]">
+  <app-root></app-root>
+</body>
+</html>

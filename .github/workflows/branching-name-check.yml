@@ -1,0 +1,44 @@
+name: Branching Name Check
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  check-branch-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate GitFlow branch naming
+        id: validate
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          echo "Source branch: $HEAD_REF -> Target branch: $BASE_REF"
+          VALID=false
+
+          if [[ "$BASE_REF" == "develop" ]]; then
+            if [[ "$HEAD_REF" =~ ^(feature|fix)/[a-z0-9._-]+$ ]] || [[ "$HEAD_REF" == "main" ]]; then
+              VALID=true
+            fi
+          elif [[ "$BASE_REF" == "main" ]]; then
+            if [[ "$HEAD_REF" =~ ^(release|hotfix)/[a-z0-9._-]+$ ]]; then
+              VALID=true
+            fi
+          fi
+
+          echo "valid=$VALID" >> "$GITHUB_OUTPUT"
+
+          if [[ "$VALID" != "true" ]]; then
+            echo "::error::Invalid GitFlow branch '$HEAD_REF' targeting '$BASE_REF'."
+            echo "Allowed rules:"
+            echo "  - feature/*, fix/*, main -> develop"
+            echo "  - release/*, hotfix/*    -> main"
+            exit 1
+          fi
