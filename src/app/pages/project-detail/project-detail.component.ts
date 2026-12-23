@@ -4,10 +4,12 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { PROJECTS_DATA } from '../../core/data/projects.data';
 import { LanguageService } from '../../core/services/language.service';
+import { ProjectGalleryComponent } from '../../shared/components/project-gallery/project-gallery.component';
+import { YoutubeFacadeComponent } from '../../shared/components/youtube-facade/youtube-facade.component';
 
 @Component({
   selector: 'app-project-detail',
-  imports: [RouterLink],
+  imports: [RouterLink, YoutubeFacadeComponent, ProjectGalleryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
@@ -33,6 +35,22 @@ import { LanguageService } from '../../core/services/language.service';
               {{ i18n.pick(item.summary) }}
             </p>
 
+            @if (item.coverImage) {
+              <div
+                class="mt-6 aspect-video w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+              >
+                <img
+                  [src]="item.coverImage"
+                  [alt]="i18n.pick(item.title)"
+                  width="960"
+                  height="540"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            }
+
             <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
               @for (tech of item.stack; track tech) {
                 <li
@@ -43,13 +61,13 @@ import { LanguageService } from '../../core/services/language.service';
               }
             </ul>
 
-            <div class="mt-6 flex flex-wrap gap-3">
+            <div class="mt-6 flex flex-wrap items-center gap-3">
               @for (link of item.links; track link.url) {
                 <a
                   [href]="link.url"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn-tactile inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--fg)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                  class="btn-tactile inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium leading-none text-[var(--fg)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
                 >
                   {{ i18n.pick(link.label) }}
                   <span aria-hidden="true">↗</span>
@@ -121,6 +139,17 @@ import { LanguageService } from '../../core/services/language.service';
               </ul>
             </section>
 
+            @if (item.gallery?.length) {
+              <section aria-labelledby="gallery-heading">
+                <h2 id="gallery-heading" class="text-lg font-semibold text-[var(--fg)]">
+                  {{ i18n.t().projects.sections.gallery }}
+                </h2>
+                <div class="mt-4">
+                  <app-project-gallery [images]="item.gallery!" />
+                </div>
+              </section>
+            }
+
             @if (item.presentations?.length) {
               <section aria-labelledby="presentations-heading">
                 <h2 id="presentations-heading" class="text-lg font-semibold text-[var(--fg)]">
@@ -128,24 +157,13 @@ import { LanguageService } from '../../core/services/language.service';
                 </h2>
                 <div class="mt-4 grid gap-4 sm:grid-cols-2">
                   @for (video of item.presentations; track video.url) {
-                    <a
-                      [href]="video.url"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="card-interactive flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
-                    >
-                      <div>
-                        <p class="font-mono text-xs text-[var(--fg-subtle)]">
-                          YouTube · {{ video.channel }}
-                        </p>
-                        <p class="mt-2 text-sm font-semibold text-[var(--fg)]">
-                          {{ i18n.pick(video.title) }}
-                        </p>
-                      </div>
-                      <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)]">
-                        {{ i18n.t().projects.watchOnYoutube }} ↗
-                      </span>
-                    </a>
+                    <app-youtube-facade
+                      [url]="video.url"
+                      [title]="i18n.pick(video.title)"
+                      [channel]="video.channel"
+                      [playLabel]="i18n.t().projects.playPresentation"
+                      [externalLinkLabel]="i18n.t().projects.watchOnYoutube"
+                    />
                   }
                 </div>
               </section>
@@ -163,7 +181,7 @@ import { LanguageService } from '../../core/services/language.service';
           </p>
           <a
             routerLink="/"
-            class="btn-tactile mt-6 inline-flex items-center rounded-lg bg-[var(--btn-primary-bg)] px-4 py-2.5 text-sm font-medium text-[var(--btn-primary-fg)]"
+            class="btn-tactile mt-6 inline-flex h-10 items-center justify-center rounded-lg border border-transparent bg-[var(--btn-primary-bg)] px-4 text-sm font-medium leading-none text-[var(--btn-primary-fg)]"
           >
             {{ i18n.t().notFound.backHome }}
           </a>
@@ -189,7 +207,7 @@ export class ProjectDetailComponent {
     effect(() => {
       const current = this.project();
       if (current) {
-        this.i18n.setPageTitle(`${this.i18n.pick(current.title)} — Luciano Paz`);
+        this.i18n.setPageTitle(`${this.i18n.pick(current.title)} - Luciano Paz`);
       } else {
         this.i18n.setPageTitle(this.i18n.t().seo.notFoundTitle);
       }

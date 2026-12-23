@@ -28,9 +28,17 @@ export interface UiDictionary {
       readonly teamRole: string;
       readonly highlights: string;
       readonly architecture: string;
+      readonly gallery: string;
       readonly presentations: string;
       readonly links: string;
     };
+    readonly galleryControls: {
+      readonly openImage: string;
+      readonly closeLightbox: string;
+      readonly previousImage: string;
+      readonly nextImage: string;
+    };
+    readonly playPresentation: string;
     readonly watchOnYoutube: string;
   };
   readonly workflow: {
@@ -97,18 +105,26 @@ export const UI_DICTIONARY: Readonly<Record<Language, UiDictionary>> = {
         teamRole: 'Mi rol en el equipo',
         highlights: 'Funcionalidades principales',
         architecture: 'Arquitectura y calidad',
+        gallery: 'Vistas del producto',
         presentations: 'Presentaciones oficiales',
         links: 'Repositorios y documentación',
       },
-      watchOnYoutube: 'Ver presentación en YouTube',
+      galleryControls: {
+        openImage: 'Ampliar captura',
+        closeLightbox: 'Cerrar vista ampliada',
+        previousImage: 'Captura anterior',
+        nextImage: 'Siguiente captura',
+      },
+      playPresentation: 'Reproducir presentación',
+      watchOnYoutube: 'Abrir en YouTube',
     },
     workflow: {
       title: 'Cómo trabajo',
       subtitle: 'Fundamentos de ingeniería, trabajo en equipo y automatización con criterio.',
     },
     stack: {
-      title: 'Stack Técnico',
-      subtitle: 'Tecnologías y prácticas aplicadas en proyectos reales y formación universitaria.',
+      title: 'Stack & Habilidades',
+      subtitle: 'Tecnologías, prácticas y habilidades aplicadas en proyectos reales y formación universitaria.',
     },
     about: {
       title: 'Sobre mí',
@@ -132,8 +148,8 @@ export const UI_DICTIONARY: Readonly<Record<Language, UiDictionary>> = {
       backHome: 'Volver al inicio',
     },
     seo: {
-      homeTitle: 'Luciano Paz — Desarrollador Full-Stack · Java / Spring Boot & Angular',
-      notFoundTitle: '404 — Luciano Paz',
+      homeTitle: 'Luciano Paz - Desarrollador Full-Stack · Java / Spring Boot & Angular',
+      notFoundTitle: '404 - Luciano Paz',
     },
   },
   en: {
@@ -164,18 +180,26 @@ export const UI_DICTIONARY: Readonly<Record<Language, UiDictionary>> = {
         teamRole: 'My role in the team',
         highlights: 'Key capabilities',
         architecture: 'Architecture & quality',
+        gallery: 'Product views',
         presentations: 'Official presentations',
         links: 'Repositories & docs',
       },
-      watchOnYoutube: 'Watch presentation on YouTube',
+      galleryControls: {
+        openImage: 'Enlarge screenshot',
+        closeLightbox: 'Close lightbox',
+        previousImage: 'Previous screenshot',
+        nextImage: 'Next screenshot',
+      },
+      playPresentation: 'Play presentation',
+      watchOnYoutube: 'Open on YouTube',
     },
     workflow: {
       title: 'How I Work',
       subtitle: 'Engineering fundamentals, collaborative delivery, and disciplined automation.',
     },
     stack: {
-      title: 'Tech Stack',
-      subtitle: 'Technologies and practices applied across real team projects and university coursework.',
+      title: 'Stack & Skills',
+      subtitle: 'Technologies, practices, and skills applied across real team projects and university coursework.',
     },
     about: {
       title: 'About',
@@ -199,8 +223,8 @@ export const UI_DICTIONARY: Readonly<Record<Language, UiDictionary>> = {
       backHome: 'Back to home',
     },
     seo: {
-      homeTitle: 'Luciano Paz — Full-Stack Developer · Java / Spring Boot & Angular',
-      notFoundTitle: '404 — Luciano Paz',
+      homeTitle: 'Luciano Paz - Full-Stack Developer · Java / Spring Boot & Angular',
+      notFoundTitle: '404 - Luciano Paz',
     },
   },
 };

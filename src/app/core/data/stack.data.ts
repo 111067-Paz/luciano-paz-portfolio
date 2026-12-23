@@ -14,9 +14,9 @@ export const STACK_DATA: readonly StackGroup[] = [
       'Spring Security (JWT)',
       'APIs RESTful / OpenAPI',
       'WebSockets (STOMP)',
-      'Microservicios',
-      'SOLID & Patrones GoF',
-      'Algoritmos',
+      { es: 'Microservicios', en: 'Microservices' },
+      { es: 'SOLID & Patrones GoF', en: 'SOLID & GoF Patterns' },
+      { es: 'Algoritmos', en: 'Algorithms' },
     ],
   },
   {
@@ -29,10 +29,10 @@ export const STACK_DATA: readonly StackGroup[] = [
       'Angular (Signals, Standalone, Zoneless)',
       'httpResource & @defer',
       'TypeScript',
-      'HTML5 Semántico',
+      { es: 'HTML5 Semántico', en: 'Semantic HTML5' },
       'CSS3 & Tailwind CSS',
       'JavaScript',
-      'Accesibilidad WCAG AA',
+      { es: 'Accesibilidad WCAG AA', en: 'WCAG AA Accessibility' },
     ],
   },
   {
@@ -59,11 +59,65 @@ export const STACK_DATA: readonly StackGroup[] = [
     items: [
       'Docker & Distroless',
       'CI/CD (GitHub Actions, Blue-Green, Canary)',
-      'Observabilidad (Logs, Métricas, Trazas, Actuator)',
+      {
+        es: 'Observabilidad (Logs, Métricas, Trazas, Actuator)',
+        en: 'Observability (Logs, Metrics, Traces, Actuator)',
+      },
       'JUnit 5, Mockito & Testcontainers',
       'JaCoCo',
       'Vitest & Playwright',
       'Git, GitHub & Postman',
+    ],
+  },
+  {
+    id: 'ai-workflows',
+    title: {
+      es: 'IA & Flujos Agénticos',
+      en: 'AI & Agentic Workflows',
+    },
+    items: [
+      'Prompt Engineering',
+      'Spec-Driven Development (SDD)',
+      {
+        es: 'Agentes IA (Antigravity, Claude Code, OpenCode)',
+        en: 'AI Agents (Antigravity, Claude Code, OpenCode)',
+      },
+      'AGENTS.md, Rules & Skills',
+      'MCP (Model Context Protocol)',
+      {
+        es: 'Control Humano y Revisión de Código',
+        en: 'Human-in-the-Loop & Code Review',
+      },
+    ],
+  },
+  {
+    id: 'soft-skills',
+    title: {
+      es: 'Liderazgo, Scrum & Habilidades Blandas',
+      en: 'Leadership, Scrum & Soft Skills',
+    },
+    items: [
+      { es: 'Comunicación inter-equipos', en: 'Cross-Team Communication' },
+      {
+        es: 'Liderazgo técnico y coordinación diaria',
+        en: 'Technical Leadership & Daily Coordination',
+      },
+      {
+        es: 'Scrum (Dailies, Sprints, Retrospectivas)',
+        en: 'Scrum (Dailies, Sprints, Retrospectives)',
+      },
+      {
+        es: 'Gestión de User Stories y delegación',
+        en: 'User Stories & Task Delegation',
+      },
+      {
+        es: 'Revisión de código y feedback constructivo',
+        en: 'Code Reviews & Constructive Feedback',
+      },
+      {
+        es: 'Resolución de problemas y trabajo en equipo',
+        en: 'Problem Solving & Teamwork',
+      },
     ],
   },
 ];

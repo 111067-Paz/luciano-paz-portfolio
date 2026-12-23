@@ -4,17 +4,18 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
   {
     slug: 'aulaquest-backoffice',
     title: {
-      es: 'AulaQuest — Plataforma Educativa Gamificada',
-      en: 'AulaQuest — Gamified Learning Platform',
+      es: 'AulaQuest: Plataforma Educativa Gamificada',
+      en: 'AulaQuest: Gamified Learning Platform',
     },
     badge: {
       es: 'UTN FRC · 13 Equipos · ~100 Estudiantes',
       en: 'UTN FRC · 13 Teams · ~100 Students',
     },
     period: '2026',
+    coverImage: '/aulaquest-portada.webp',
     summary: {
-      es: 'Plataforma educativa gamificada y multiorganizacional pensada para combatir la deserción, centralizar la gestión docente y dar visibilidad al uso de IA en clase. En el equipo de Backoffice (9 integrantes) me desempeñé como Desarrollador Full-Stack y Referente Técnico: planificación y armado de User Stories/tareas, delegación y control QA, firma de contratos HTTP/Kafka con otros microservicios y desarrollo end-to-end.',
-      en: 'Gamified, multi-organization learning platform built to address student dropout, unify faculty tools, and bring visibility to AI usage in class. On the 9-person Backoffice team, I served as Full-Stack Developer and Technical Lead: planning User Stories and tasks, delegating work, running QA/code reviews, aligning HTTP/Kafka contracts with sibling microservices, and building features end to end.',
+      es: 'Plataforma educativa gamificada y multiorganizacional pensada para combatir la deserción, centralizar la gestión docente y dar visibilidad al uso de IA en clase. En el equipo de Backoffice (9 integrantes) me desempeñé como Desarrollador Full-Stack, Scrum Master y Líder Técnico: coordinación diaria del equipo, armado de User Stories y tareas, comunicación constante con el Product Owner y los demás microservicios al ser un servicio consumidor transversal de toda la plataforma, control QA y desarrollo end-to-end.',
+      en: 'Gamified, multi-organization learning platform built to cut student dropout and unify faculty tools while making classroom AI usage visible. On the 9-person Backoffice team, I worked as Full-Stack Developer, Scrum Master, and Technical Lead: coordinating daily work, authoring User Stories and tasks, staying aligned with the Product Owner and sibling teams as a cross-cutting consumer of the platform\'s microservices, running QA reviews, and building features end to end.',
     },
     stack: [
       'Java 21',
@@ -46,25 +47,25 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
       en: 'AulaQuest was built as the Programación IV capstone project at UTN FRC by roughly 100 students organized into 13 coordinated teams (12 microservice teams and 1 UI/UX team). The platform tackles three everyday challenges in education: student dropout across the term, fragmented teaching tools, and invisible AI usage. It turns each course into an island map with classic and arcade challenges, QR attendance, AI-assisted study notebooks and editors with telemetry, and a unified institutional dashboard.',
     },
     teamRole: {
-      es: 'Dentro del equipo de Backoffice (9 personas), asumí el rol de Desarrollador Full-Stack (Java 21 / Spring Boot 4 + Angular 22) y Referente Técnico / Release Manager de facto. Combiné el desarrollo end-to-end de módulos críticos con la organización técnica del equipo, la comunicación con otros microservicios y el control de calidad de las entregas.',
-      en: 'Within the 9-person Backoffice team, I served as Full-Stack Developer (Java 21 / Spring Boot 4 + Angular 22) and de facto Technical Lead / Release Manager. I balanced end-to-end delivery of core modules with team planning, cross-service integration, and quality control.',
+      es: 'Dentro del equipo de Backoffice (9 personas), asumí el rol de Desarrollador Full-Stack (Java 21 / Spring Boot 4 + Angular 22), Scrum Master y Líder Técnico (esquema asignado a 1 o 2 referentes por equipo para coordinar entregas con el Product Owner y los demás microservicios). Estuve a cargo de liderar y organizar el trabajo del día a día del equipo, combinarlo con el desarrollo end-to-end de módulos críticos, acordar contratos entre servicios, asegurar la calidad de las entregas y mantener levantado el microservicio en local con Docker.',
+      en: 'Within the 9-person Backoffice team, I served as Full-Stack Developer (Java 21 / Spring Boot 4 + Angular 22), Scrum Master, and Technical Lead (a role assigned to 1 to 2 leads per team to coordinate delivery with the Product Owner and sibling microservices). I led and coordinated the team\'s day-to-day work alongside end-to-end development of core modules, cross-service contract alignment, quality assurance, and local Docker deployment of the microservice.',
     },
     leadershipPoints: [
       {
-        es: 'Planificación, User Stories y delegación: armado del plan de trabajo del equipo, desglose y redacción de User Stories y tareas técnicas, asignación según prioridades y seguimiento continuo bajo Scrum.',
-        en: 'Planning, User Stories & delegation: structured the team work plan, authored and refined User Stories and technical tasks, delegated work by priority, and tracked execution under Scrum.',
+        es: 'Liderazgo diario, Scrum Master y planificación: conducción y coordinación del trabajo del día a día del equipo de 9 personas, facilitación de dailies diarias, sprints de 2 semanas y retrospectivas de cierre; armado del plan de trabajo, redacción de User Stories y tareas técnicas, delegación según prioridades y comunicación directa con el Product Owner.',
+        en: 'Day-to-day leadership, Scrum Master & planning: led and coordinated daily execution for the 9-person team, facilitating daily stand-ups, 2-week sprints, and end-of-sprint retrospectives; structured the work plan, authored User Stories and technical tasks, delegated by priority, and aligned directly with the Product Owner.',
       },
       {
-        es: 'Contratos y comunicación entre microservicios: punto de contacto técnico con los equipos de Usuarios/Gateway, Cursos, Desafíos, Motor LLM, Banco, Roadmap y Notificaciones para diseñar, acordar y firmar contratos HTTP y eventos Kafka (estandarización snake_case, catálogo dinámico de parámetros y fachada M2M sobre el servicio LLM).',
-        en: 'Cross-service contracts & coordination: acted as technical liaison with Users/Gateway, Courses, Challenges, LLM Engine, Bank, Roadmap, and Notifications teams to design, align, and sign off HTTP and Kafka event contracts (snake_case standardization, dynamic parameter catalog, and M2M facade over the LLM service).',
+        es: 'Comunicación inter-equipos y contratos entre microservicios: al ser Backoffice un microservicio consumidor transversal de los demás servicios de la plataforma (reportes, auditoría, alertas y catálogo de parámetros), la coordinación constante con el resto de los equipos fue clave. Actué como punto de contacto técnico con Usuarios/Gateway, Cursos, Desafíos, Motor LLM, Banco, Roadmap y Notificaciones para alinear dependencias, anticipar cambios y diseñar/firmar contratos HTTP y eventos Kafka (estandarización snake_case, catálogo dinámico de parámetros y fachada M2M sobre el servicio LLM).',
+        en: 'Cross-team communication & microservice contracts: because Backoffice acts as a cross-cutting consumer of the platform\'s sibling microservices (reporting, auditing, risk alerts, and parameter catalog), continuous alignment across teams was essential. I served as technical liaison with Users/Gateway, Courses, Challenges, LLM Engine, Bank, Roadmap, and Notifications to manage dependencies, anticipate breaking changes, and design/sign off HTTP and Kafka event contracts (snake_case standardization, dynamic parameter catalog, and M2M facade over the LLM service).',
       },
       {
         es: 'Control de calidad, QA y auditoría: principal revisor de Pull Requests del equipo (backend y frontend), control de entregables y gates automáticos (Checkstyle, PMD, JaCoCo ≥ 90 %, Vitest, Playwright) y conducción de una auditoría funcional en 5 fases que resolvió defectos críticos en multi-tenancy, RLS, SQL y Kafka.',
         en: 'Quality control, QA & auditing: primary Pull Request reviewer across backend and frontend, enforcing automated quality gates (Checkstyle, PMD, JaCoCo ≥ 90%, Vitest, Playwright) and leading a 5-phase functional audit that resolved critical defects in multi-tenancy, RLS, SQL, and Kafka.',
       },
       {
-        es: 'Gestión de releases y documentación técnica: preparación, estabilización y publicación de releases del microservicio (v2.0.0 a v3.2.0) junto con documentación de arquitectura, contratos y trazabilidad de contribuciones.',
-        en: 'Release management & documentation: prepared, stabilized, and shipped microservice releases (v2.0.0 through v3.2.0) alongside architecture documentation, integration contracts, and verifiable contribution records.',
+        es: 'Versionado, redeploy local con Docker y documentación técnica: preparación, estabilización y publicación de versiones del microservicio (v2.0.0 a v3.2.0), mantenimiento y redeploy del servicio levantado en local desde Docker Compose integrado al entorno compartido vía VPN (Tailscale), y documentación de arquitectura y contratos.',
+        en: 'Versioning, local Docker redeploys & documentation: prepared, stabilized, and published microservice releases (v2.0.0 through v3.2.0), operated and redeployed the locally hosted service via Docker Compose connected to the shared platform over VPN (Tailscale), and maintained architecture and contract documentation.',
       },
     ],
     highlights: [
@@ -102,16 +103,16 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
     presentations: [
       {
         title: {
-          es: 'Presentación oficial de AulaQuest — Parte 1',
-          en: 'AulaQuest Official Presentation — Part 1',
+          es: 'Presentación oficial de AulaQuest - Parte 1',
+          en: 'AulaQuest Official Presentation - Part 1',
         },
         url: 'https://youtu.be/gnN83pAGz1g',
         channel: 'TUP-FRC-UTN',
       },
       {
         title: {
-          es: 'Presentación oficial de AulaQuest — Parte 2',
-          en: 'AulaQuest Official Presentation — Part 2',
+          es: 'Presentación oficial de AulaQuest - Parte 2',
+          en: 'AulaQuest Official Presentation - Part 2',
         },
         url: 'https://youtu.be/KdUW7zKKMUc',
         channel: 'TUP-FRC-UTN',
@@ -129,6 +130,7 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
       en: 'UTN FRC · 6-Person Team · Real-Time',
     },
     period: '2026',
+    coverImage: '/pokemon-tcg-portada.webp',
     summary: {
       es: 'Versión web multijugador en tiempo real del Pokémon Trading Card Game (set XY1) desarrollada en equipo bajo Scrum. Motor de reglas autoritativo en backend aislado con patrones GoF, sincronización por WebSockets (STOMP), Deck Builder con validación oficial, ranking e historial de partidas.',
       en: 'Real-time multiplayer web edition of the Pokémon Trading Card Game (XY1 set) built by a 6-person Scrum team. Backend-authoritative rule engine isolated with GoF patterns, WebSocket (STOMP) sync, official Deck Builder validation, global rankings, and match history.',

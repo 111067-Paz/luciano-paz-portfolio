@@ -69,13 +69,13 @@ import { ThemeService } from '../../../core/services/theme.service';
         <div class="flex items-center gap-2">
           <!-- Language switcher ES | EN -->
           <div
-            class="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 font-mono text-xs"
+            class="inline-flex h-8 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 font-mono text-xs"
             role="group"
             [attr.aria-label]="i18n.t().nav.switchLanguage"
           >
             <button
               type="button"
-              class="btn-tactile rounded-full px-2 py-1 transition-colors"
+              class="btn-tactile inline-flex h-full items-center justify-center rounded-full px-2.5 leading-none transition-colors"
               [class.bg-[var(--btn-primary-bg)]]="i18n.language() === 'es'"
               [class.text-[var(--btn-primary-fg)]]="i18n.language() === 'es'"
               [class.text-[var(--fg-muted)]]="i18n.language() !== 'es'"
@@ -86,7 +86,7 @@ import { ThemeService } from '../../../core/services/theme.service';
             </button>
             <button
               type="button"
-              class="btn-tactile rounded-full px-2 py-1 transition-colors"
+              class="btn-tactile inline-flex h-full items-center justify-center rounded-full px-2.5 leading-none transition-colors"
               [class.bg-[var(--btn-primary-bg)]]="i18n.language() === 'en'"
               [class.text-[var(--btn-primary-fg)]]="i18n.language() === 'en'"
               [class.text-[var(--fg-muted)]]="i18n.language() !== 'en'"

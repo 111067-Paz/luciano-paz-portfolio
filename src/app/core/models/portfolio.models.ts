@@ -12,11 +12,19 @@ export interface ProjectLink {
   readonly kind: 'repo' | 'docs' | 'video' | 'demo';
 }
 
+export interface ProjectScreenshot {
+  readonly src: string;
+  readonly alt: LocalizedText;
+  readonly caption: LocalizedText;
+}
+
 export interface ProjectCaseStudy {
   readonly slug: string;
   readonly title: LocalizedText;
   readonly badge: LocalizedText;
   readonly period: string;
+  readonly coverImage?: string;
+  readonly gallery?: readonly ProjectScreenshot[];
   readonly summary: LocalizedText;
   readonly stack: readonly string[];
   readonly links: readonly ProjectLink[];
@@ -41,7 +49,7 @@ export interface WorkPillar {
 export interface StackGroup {
   readonly id: string;
   readonly title: LocalizedText;
-  readonly items: readonly string[];
+  readonly items: readonly (string | LocalizedText)[];
 }
 
 export interface ProfileData {

@@ -28,13 +28,13 @@ export const PROFILE_DATA: ProfileData = {
   githubHandle: '111067-Paz',
   linkedinUrl: 'https://www.linkedin.com/in/luciano-paz-7b6234249/',
   cvUrl: null,
-  photoUrl: null,
+  photoUrl: '/photo.webp',
   education: {
     degree: {
       es: 'Tecnicatura Universitaria en Programación',
       en: 'University Technician in Programming',
     },
-    institution: 'UTN — Facultad Regional Córdoba',
+    institution: 'UTN - Facultad Regional Córdoba',
     status: {
       es: 'Cursado finalizado · Tesis en curso',
       en: 'Coursework completed · Thesis in progress',
@@ -68,12 +68,12 @@ export const PROFILE_DATA: ProfileData = {
     {
       id: 'ai-workflows',
       title: {
-        es: 'Agentes de IA bajo Estándares',
-        en: 'Standards-Driven AI Workflows',
+        es: 'Ingeniería asistida por IA',
+        en: 'AI-Assisted Engineering',
       },
       description: {
-        es: 'Integro agentes de IA (Antigravity, Claude Code, OpenCode) guiados por reglas, especificaciones y skills propias para automatizar procesos y acelerar entregas, manteniendo siempre la dirección arquitectónica y la validación humana.',
-        en: 'I integrate AI agents (Antigravity, Claude Code, OpenCode) guided by explicit rules, specs, and custom skills to automate repetitive workflows while keeping architectural ownership and human verification.',
+        es: 'Trabajo con agentes de IA como herramienta de ingeniería, no como piloto automático. Aplico Prompt Engineering, planificación por fases con SDD (Spec-Driven Development), archivos AGENTS.md, reglas (rules), skills reutilizables y servidores MCP para acelerar desarrollo y pruebas, manteniendo siempre el control humano sobre la arquitectura, el código y cada revisión.',
+        en: 'I use AI agents as an engineering tool, not on autopilot. I apply Prompt Engineering, phased planning with SDD (Spec-Driven Development), AGENTS.md instructions, explicit rules, reusable skills, and MCP servers to speed up delivery and testing, while keeping human control over architecture, code, and every review.',
       },
     },
     {

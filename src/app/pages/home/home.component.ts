@@ -2,13 +2,13 @@ import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { PROFILE_DATA } from '../../core/data/profile.data';
 import { PROJECTS_DATA } from '../../core/data/projects.data';
-import { STACK_DATA } from '../../core/data/stack.data';
 import { ClipboardService } from '../../core/services/clipboard.service';
 import { LanguageService } from '../../core/services/language.service';
+import { StackSectionComponent } from './components/stack-section.component';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, StackSectionComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto max-w-5xl px-4 sm:px-6">
@@ -48,7 +48,7 @@ import { LanguageService } from '../../core/services/language.service';
                 <a
                   [href]="profile.cvUrl"
                   download
-                  class="btn-tactile inline-flex items-center gap-2 rounded-lg bg-[var(--btn-primary-bg)] px-4 py-2.5 text-sm font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
+                  class="btn-tactile inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-transparent bg-[var(--btn-primary-bg)] px-4 text-sm font-medium leading-none text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
                 >
                   {{ i18n.t().hero.downloadCv }}
                 </a>
@@ -58,7 +58,7 @@ import { LanguageService } from '../../core/services/language.service';
                 [href]="profile.githubUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-tactile inline-flex items-center gap-2 rounded-lg bg-[var(--btn-primary-bg)] px-4 py-2.5 text-sm font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
+                class="btn-tactile inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-transparent bg-[var(--btn-primary-bg)] px-4 text-sm font-medium leading-none text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
               >
                 GitHub
                 <span aria-hidden="true">↗</span>
@@ -68,7 +68,7 @@ import { LanguageService } from '../../core/services/language.service';
                 [href]="profile.linkedinUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-tactile inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                class="btn-tactile inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium leading-none text-[var(--fg)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
               >
                 LinkedIn
                 <span aria-hidden="true">↗</span>
@@ -76,26 +76,28 @@ import { LanguageService } from '../../core/services/language.service';
 
               <a
                 [href]="'mailto:' + profile.email"
-                class="btn-tactile inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                class="btn-tactile inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium leading-none text-[var(--fg)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
               >
                 Email
               </a>
             </div>
           </div>
 
-          <!-- Portrait frame (monogram LP until photo is added) -->
-          <div class="hidden justify-self-end lg:block">
+          <!-- Portrait frame -->
+          <div class="order-first justify-self-start lg:order-last lg:justify-self-end">
             @if (profile.photoUrl) {
               <img
                 [src]="profile.photoUrl"
                 [alt]="profile.name"
                 width="240"
                 height="240"
-                class="h-60 w-60 rounded-2xl border border-[var(--border)] object-cover"
+                fetchpriority="high"
+                decoding="async"
+                class="h-32 w-32 rounded-2xl border border-[var(--border)] object-cover object-top sm:h-40 sm:w-40 lg:h-60 lg:w-60"
               />
             } @else {
               <div
-                class="flex h-56 w-56 flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
+                class="hidden h-56 w-56 flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] lg:flex"
                 [attr.aria-label]="i18n.t().hero.photoCaption"
                 role="img"
               >
@@ -129,37 +131,56 @@ import { LanguageService } from '../../core/services/language.service';
         <div class="grid gap-6 md:grid-cols-2">
           @for (project of projects; track project.slug) {
             <article
-              class="card-interactive flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6"
+              class="card-interactive group flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
             >
               <div>
-                <p class="font-mono text-xs text-[var(--fg-subtle)]">
-                  {{ i18n.pick(project.badge) }}
-                </p>
-                <h3 class="mt-2 text-xl font-semibold tracking-tight text-[var(--fg)]">
+                @if (project.coverImage) {
                   <a
                     [routerLink]="['/projects', project.slug]"
-                    class="transition-colors hover:text-[var(--accent)]"
+                    class="block aspect-video w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg)]"
                   >
-                    {{ i18n.pick(project.title) }}
+                    <img
+                      [src]="project.coverImage"
+                      [alt]="i18n.pick(project.title)"
+                      width="960"
+                      height="540"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
                   </a>
-                </h3>
-                <p class="mt-3 text-sm leading-relaxed text-[var(--fg-muted)]">
-                  {{ i18n.pick(project.summary) }}
-                </p>
+                }
 
-                <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
-                  @for (tech of project.stack; track tech) {
-                    <li
-                      class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--fg-muted)]"
+                <div class="p-6 pb-0">
+                  <p class="font-mono text-xs text-[var(--fg-subtle)]">
+                    {{ i18n.pick(project.badge) }}
+                  </p>
+                  <h3 class="mt-2 text-xl font-semibold tracking-tight text-[var(--fg)]">
+                    <a
+                      [routerLink]="['/projects', project.slug]"
+                      class="transition-colors hover:text-[var(--accent)]"
                     >
-                      {{ tech }}
-                    </li>
-                  }
-                </ul>
+                      {{ i18n.pick(project.title) }}
+                    </a>
+                  </h3>
+                  <p class="mt-3 text-sm leading-relaxed text-[var(--fg-muted)]">
+                    {{ i18n.pick(project.summary) }}
+                  </p>
+
+                  <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
+                    @for (tech of project.stack; track tech) {
+                      <li
+                        class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--fg-muted)]"
+                      >
+                        {{ tech }}
+                      </li>
+                    }
+                  </ul>
+                </div>
               </div>
 
               <div
-                class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4"
+                class="mx-6 mb-6 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4"
               >
                 <a
                   [routerLink]="['/projects', project.slug]"
@@ -218,40 +239,16 @@ import { LanguageService } from '../../core/services/language.service';
         </div>
       </section>
 
-      <!-- TECH STACK -->
-      <section
-        id="stack"
-        class="border-t border-[var(--border)] py-16"
-        aria-labelledby="stack-heading"
-      >
-        <div class="mb-10">
-          <h2 id="stack-heading" class="text-2xl font-semibold tracking-tight text-[var(--fg)]">
-            {{ i18n.t().stack.title }}
-          </h2>
-          <p class="mt-2 text-sm text-[var(--fg-muted)]">
-            {{ i18n.t().stack.subtitle }}
-          </p>
-        </div>
-
-        <div class="grid gap-6 sm:grid-cols-2">
-          @for (group of stackGroups; track group.id) {
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
-              <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-[var(--fg)]">
-                {{ i18n.pick(group.title) }}
-              </h3>
-              <ul class="mt-4 flex flex-wrap gap-2">
-                @for (item of group.items; track item) {
-                  <li
-                    class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs text-[var(--fg-muted)]"
-                  >
-                    {{ item }}
-                  </li>
-                }
-              </ul>
-            </div>
-          }
-        </div>
-      </section>
+      <!-- TECH STACK (deferred chunk loaded on viewport) -->
+      @defer (on viewport) {
+        <app-stack-section />
+      } @placeholder {
+        <section
+          id="stack"
+          class="min-h-[420px] border-t border-[var(--border)] py-16"
+          aria-hidden="true"
+        ></section>
+      }
 
       <!-- ABOUT, EDUCATION & LANGUAGES -->
       <section
@@ -319,20 +316,49 @@ import { LanguageService } from '../../core/services/language.service';
           <div class="mt-6 flex flex-wrap items-center gap-3">
             <a
               [href]="'mailto:' + profile.email"
-              class="btn-tactile inline-flex items-center gap-2 rounded-lg bg-[var(--btn-primary-bg)] px-4 py-2.5 text-sm font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
+              class="btn-tactile inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-transparent bg-[var(--btn-primary-bg)] px-4 text-sm font-medium leading-none text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
             >
               {{ profile.email }}
             </a>
 
             <button
               type="button"
-              class="btn-tactile inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] hover:border-[var(--border-strong)]"
+              class="btn-tactile inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--fg)] hover:border-[var(--border-strong)]"
+              [attr.aria-label]="
+                clipboard.copied() ? i18n.t().contact.copied : i18n.t().contact.copyEmail
+              "
+              [attr.title]="
+                clipboard.copied() ? i18n.t().contact.copied : i18n.t().contact.copyEmail
+              "
               (click)="copyEmail()"
             >
               @if (clipboard.copied()) {
-                <span class="text-[var(--accent)]">{{ i18n.t().contact.copied }} ✓</span>
+                <svg
+                  class="h-4 w-4 text-[var(--accent)]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
               } @else {
-                <span>{{ i18n.t().contact.copyEmail }}</span>
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
               }
             </button>
 
@@ -340,7 +366,7 @@ import { LanguageService } from '../../core/services/language.service';
               [href]="profile.linkedinUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-tactile inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] hover:border-[var(--border-strong)]"
+              class="btn-tactile inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium leading-none text-[var(--fg)] hover:border-[var(--border-strong)]"
             >
               LinkedIn ↗
             </a>
@@ -349,7 +375,7 @@ import { LanguageService } from '../../core/services/language.service';
               [href]="profile.githubUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-tactile inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] hover:border-[var(--border-strong)]"
+              class="btn-tactile inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium leading-none text-[var(--fg)] hover:border-[var(--border-strong)]"
             >
               GitHub ↗
             </a>
@@ -362,7 +388,6 @@ import { LanguageService } from '../../core/services/language.service';
 export class HomeComponent {
   protected readonly profile = PROFILE_DATA;
   protected readonly projects = PROJECTS_DATA;
-  protected readonly stackGroups = STACK_DATA;
   protected readonly i18n = inject(LanguageService);
   protected readonly clipboard = inject(ClipboardService);
 
