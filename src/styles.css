@@ -86,6 +86,29 @@
   transform: translateY(-2px);
 }
 
+.hero-portrait-glow {
+  background: radial-gradient(
+    ellipse 68% 64% at 50% 44%,
+    rgba(5, 150, 105, 0.14) 0%,
+    rgba(5, 150, 105, 0.04) 46%,
+    transparent 74%
+  );
+}
+
+.dark .hero-portrait-glow {
+  background: radial-gradient(
+    ellipse 68% 64% at 50% 44%,
+    rgba(16, 185, 129, 0.24) 0%,
+    rgba(16, 185, 129, 0.07) 46%,
+    transparent 74%
+  );
+}
+
+.hero-portrait-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

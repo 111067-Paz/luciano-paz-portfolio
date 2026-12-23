@@ -14,7 +14,7 @@ import { StackSectionComponent } from './components/stack-section.component';
     <div class="mx-auto max-w-5xl px-4 sm:px-6">
       <!-- HERO -->
       <section class="py-16 sm:py-24" aria-labelledby="hero-heading">
-        <div class="grid items-center gap-12 lg:grid-cols-[1fr_240px]">
+        <div class="grid items-center gap-10 lg:grid-cols-[1fr_300px] lg:gap-12">
           <div>
             <p
               class="mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--fg-muted)]"
@@ -83,17 +83,23 @@ import { StackSectionComponent } from './components/stack-section.component';
             </div>
           </div>
 
-          <!-- Portrait frame -->
-          <div class="order-first justify-self-start lg:order-last lg:justify-self-end">
+          <!-- Blended cutout portrait -->
+          <div
+            class="relative mx-auto flex w-full max-w-[240px] items-end justify-center sm:max-w-[260px] lg:mx-0 lg:max-w-[300px] lg:justify-self-end"
+          >
             @if (profile.photoUrl) {
+              <div
+                class="hero-portrait-glow pointer-events-none absolute -inset-6 rounded-full blur-2xl"
+                aria-hidden="true"
+              ></div>
               <img
                 [src]="profile.photoUrl"
                 [alt]="profile.name"
-                width="240"
-                height="240"
+                width="500"
+                height="640"
                 fetchpriority="high"
                 decoding="async"
-                class="h-32 w-32 rounded-2xl border border-[var(--border)] object-cover object-top sm:h-40 sm:w-40 lg:h-60 lg:w-60"
+                class="hero-portrait-fade relative z-10 h-auto w-full select-none object-contain"
               />
             } @else {
               <div
