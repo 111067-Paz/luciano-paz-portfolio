@@ -13,8 +13,8 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
     },
     period: '2026',
     summary: {
-      es: 'Plataforma educativa gamificada y multiorganizacional pensada para combatir la deserción, centralizar la gestión docente y dar visibilidad al uso de IA en clase. Dentro de este ecosistema de 13 equipos coordinados, formé parte del equipo de Backoffice: administración multiorganización, alertas de riesgo académico, auditoría unificada y tableros conectados por eventos.',
-      en: 'Gamified, multi-organization learning platform built to address student dropout, unify faculty tools, and bring visibility to AI usage in class. Within this 13-team ecosystem, I was part of the Backoffice team: tenant-isolated administration, academic risk alerts, unified auditing, and event-driven monitoring dashboards.',
+      es: 'Plataforma educativa gamificada y multiorganizacional pensada para combatir la deserción, centralizar la gestión docente y dar visibilidad al uso de IA en clase. En el equipo de Backoffice (9 integrantes) me desempeñé como Desarrollador Full-Stack y Referente Técnico: planificación y armado de User Stories/tareas, delegación y control QA, firma de contratos HTTP/Kafka con otros microservicios y desarrollo end-to-end.',
+      en: 'Gamified, multi-organization learning platform built to address student dropout, unify faculty tools, and bring visibility to AI usage in class. On the 9-person Backoffice team, I served as Full-Stack Developer and Technical Lead: planning User Stories and tasks, delegating work, running QA/code reviews, aligning HTTP/Kafka contracts with sibling microservices, and building features end to end.',
     },
     stack: [
       'Java 21',
@@ -46,9 +46,27 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
       en: 'AulaQuest was built as the Programación IV capstone project at UTN FRC by roughly 100 students organized into 13 coordinated teams (12 microservice teams and 1 UI/UX team). The platform tackles three everyday challenges in education: student dropout across the term, fragmented teaching tools, and invisible AI usage. It turns each course into an island map with classic and arcade challenges, QR attendance, AI-assisted study notebooks and editors with telemetry, and a unified institutional dashboard.',
     },
     teamRole: {
-      es: 'Dentro del ecosistema, integré el equipo de Backoffice trabajando tanto en backend (Java 21 y Spring Boot 4) como en frontend (Angular 22). Nos enfocamos en darle soporte a cada institución y a los docentes, coordinando contratos de eventos y aislamiento por organización con el resto de los microservicios.',
-      en: 'Within the ecosystem, I joined the Backoffice team working across both backend (Java 21 and Spring Boot 4) and frontend (Angular 22). Our team focused on supporting each institution and its faculty while coordinating event contracts and tenant isolation with the rest of the microservices.',
+      es: 'Dentro del equipo de Backoffice (9 personas), asumí el rol de Desarrollador Full-Stack (Java 21 / Spring Boot 4 + Angular 22) y Referente Técnico / Release Manager de facto. Combiné el desarrollo end-to-end de módulos críticos con la organización técnica del equipo, la comunicación con otros microservicios y el control de calidad de las entregas.',
+      en: 'Within the 9-person Backoffice team, I served as Full-Stack Developer (Java 21 / Spring Boot 4 + Angular 22) and de facto Technical Lead / Release Manager. I balanced end-to-end delivery of core modules with team planning, cross-service integration, and quality control.',
     },
+    leadershipPoints: [
+      {
+        es: 'Planificación, User Stories y delegación: armado del plan de trabajo del equipo, desglose y redacción de User Stories y tareas técnicas, asignación según prioridades y seguimiento continuo bajo Scrum.',
+        en: 'Planning, User Stories & delegation: structured the team work plan, authored and refined User Stories and technical tasks, delegated work by priority, and tracked execution under Scrum.',
+      },
+      {
+        es: 'Contratos y comunicación entre microservicios: punto de contacto técnico con los equipos de Usuarios/Gateway, Cursos, Desafíos, Motor LLM, Banco, Roadmap y Notificaciones para diseñar, acordar y firmar contratos HTTP y eventos Kafka (estandarización snake_case, catálogo dinámico de parámetros y fachada M2M sobre el servicio LLM).',
+        en: 'Cross-service contracts & coordination: acted as technical liaison with Users/Gateway, Courses, Challenges, LLM Engine, Bank, Roadmap, and Notifications teams to design, align, and sign off HTTP and Kafka event contracts (snake_case standardization, dynamic parameter catalog, and M2M facade over the LLM service).',
+      },
+      {
+        es: 'Control de calidad, QA y auditoría: principal revisor de Pull Requests del equipo (backend y frontend), control de entregables y gates automáticos (Checkstyle, PMD, JaCoCo ≥ 90 %, Vitest, Playwright) y conducción de una auditoría funcional en 5 fases que resolvió defectos críticos en multi-tenancy, RLS, SQL y Kafka.',
+        en: 'Quality control, QA & auditing: primary Pull Request reviewer across backend and frontend, enforcing automated quality gates (Checkstyle, PMD, JaCoCo ≥ 90%, Vitest, Playwright) and leading a 5-phase functional audit that resolved critical defects in multi-tenancy, RLS, SQL, and Kafka.',
+      },
+      {
+        es: 'Gestión de releases y documentación técnica: preparación, estabilización y publicación de releases del microservicio (v2.0.0 a v3.2.0) junto con documentación de arquitectura, contratos y trazabilidad de contribuciones.',
+        en: 'Release management & documentation: prepared, stabilized, and shipped microservice releases (v2.0.0 through v3.2.0) alongside architecture documentation, integration contracts, and verifiable contribution records.',
+      },
+    ],
     highlights: [
       {
         es: 'Panel docente con alertas y seguimiento de riesgo académico para detectar a tiempo a estudiantes que necesitan acompañamiento.',

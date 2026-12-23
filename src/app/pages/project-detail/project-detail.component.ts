@@ -75,6 +75,18 @@ import { LanguageService } from '../../core/services/language.service';
               <p class="mt-3 text-base leading-relaxed text-[var(--fg-muted)]">
                 {{ i18n.pick(item.teamRole) }}
               </p>
+
+              @if (item.leadershipPoints?.length) {
+                <ul class="mt-4 space-y-3">
+                  @for (point of item.leadershipPoints; track point.es) {
+                    <li
+                      class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-relaxed text-[var(--fg-muted)]"
+                    >
+                      {{ i18n.pick(point) }}
+                    </li>
+                  }
+                </ul>
+              }
             </section>
 
             <section aria-labelledby="highlights-heading">

@@ -22,6 +22,7 @@ export interface ProjectCaseStudy {
   readonly links: readonly ProjectLink[];
   readonly overview: LocalizedText;
   readonly teamRole: LocalizedText;
+  readonly leadershipPoints?: readonly LocalizedText[];
   readonly highlights: readonly LocalizedText[];
   readonly architecture: readonly LocalizedText[];
   readonly presentations?: readonly {
