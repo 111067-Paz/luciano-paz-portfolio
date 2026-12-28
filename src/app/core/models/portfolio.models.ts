@@ -12,6 +12,13 @@ export interface ProjectLink {
   readonly kind: 'repo' | 'docs' | 'video' | 'demo';
 }
 
+export interface ProjectDemoVideo {
+  readonly src: string;
+  readonly poster: string;
+  readonly title: LocalizedText;
+  readonly caption: LocalizedText;
+}
+
 export interface ProjectScreenshot {
   readonly src: string;
   readonly alt: LocalizedText;
@@ -24,6 +31,7 @@ export interface ProjectCaseStudy {
   readonly badge: LocalizedText;
   readonly period: string;
   readonly coverImage?: string;
+  readonly demoVideo?: ProjectDemoVideo;
   readonly gallery?: readonly ProjectScreenshot[];
   readonly summary: LocalizedText;
   readonly stack: readonly string[];

@@ -5,11 +5,12 @@ import { map } from 'rxjs';
 import { PROJECTS_DATA } from '../../core/data/projects.data';
 import { LanguageService } from '../../core/services/language.service';
 import { ProjectGalleryComponent } from '../../shared/components/project-gallery/project-gallery.component';
+import { VideoShowcaseComponent } from '../../shared/components/video-showcase/video-showcase.component';
 import { YoutubeFacadeComponent } from '../../shared/components/youtube-facade/youtube-facade.component';
 
 @Component({
   selector: 'app-project-detail',
-  imports: [RouterLink, YoutubeFacadeComponent, ProjectGalleryComponent],
+  imports: [RouterLink, YoutubeFacadeComponent, ProjectGalleryComponent, VideoShowcaseComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
@@ -144,6 +145,23 @@ import { YoutubeFacadeComponent } from '../../shared/components/youtube-facade/y
                 }
               </ul>
             </section>
+
+            @if (item.demoVideo; as demo) {
+              <section aria-labelledby="demo-video-heading">
+                <h2 id="demo-video-heading" class="text-lg font-semibold text-[var(--fg)]">
+                  {{ i18n.t().projects.sections.demoVideo }}
+                </h2>
+                <div class="mt-4">
+                  <app-video-showcase
+                    [src]="demo.src"
+                    [poster]="demo.poster"
+                    [title]="i18n.pick(demo.title)"
+                    [caption]="i18n.pick(demo.caption)"
+                    [playLabel]="i18n.t().projects.playDemoVideo"
+                  />
+                </div>
+              </section>
+            }
 
             @if (item.gallery?.length) {
               <section aria-labelledby="gallery-heading">

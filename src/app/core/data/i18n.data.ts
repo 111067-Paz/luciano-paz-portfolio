@@ -28,10 +28,12 @@ export interface UiDictionary {
       readonly teamRole: string;
       readonly highlights: string;
       readonly architecture: string;
+      readonly demoVideo: string;
       readonly gallery: string;
       readonly presentations: string;
       readonly links: string;
     };
+    readonly playDemoVideo: string;
     readonly galleryControls: {
       readonly openImage: string;
       readonly closeLightbox: string;
@@ -105,10 +107,12 @@ export const UI_DICTIONARY: Readonly<Record<Language, UiDictionary>> = {
         teamRole: 'Mi rol en el equipo',
         highlights: 'Funcionalidades principales',
         architecture: 'Arquitectura y calidad',
+        demoVideo: 'Video de presentación',
         gallery: 'Vistas del producto',
         presentations: 'Presentaciones oficiales',
         links: 'Repositorios y documentación',
       },
+      playDemoVideo: 'Reproducir video de presentación',
       galleryControls: {
         openImage: 'Ampliar captura',
         closeLightbox: 'Cerrar vista ampliada',
@@ -180,10 +184,12 @@ export const UI_DICTIONARY: Readonly<Record<Language, UiDictionary>> = {
         teamRole: 'My role in the team',
         highlights: 'Key capabilities',
         architecture: 'Architecture & quality',
+        demoVideo: 'Product demo video',
         gallery: 'Product views',
         presentations: 'Official presentations',
         links: 'Repositories & docs',
       },
+      playDemoVideo: 'Play product demo video',
       galleryControls: {
         openImage: 'Enlarge screenshot',
         closeLightbox: 'Close lightbox',

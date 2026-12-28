@@ -131,6 +131,86 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
     },
     period: '2026',
     coverImage: '/pokemon-tcg-portada.webp',
+    demoVideo: {
+      src: '/videos/pokemon-tcg-demo.mp4',
+      poster: '/videos/pokemon-tcg-demo.jpg',
+      title: {
+        es: 'Recorrido de Pokémon TCG Fullstack',
+        en: 'Pokémon TCG Fullstack Walkthrough',
+      },
+      caption: {
+        es: 'Presentación narrada con capturas reales: Pokédex XY1, Deck Builder, multijugador WebSockets STOMP y motor de batalla con registro inmutable.',
+        en: 'Narrated walkthrough using real screens: XY1 Pokédex, Deck Builder, STOMP WebSocket multiplayer, and battle engine with immutable match logs.',
+      },
+    },
+    gallery: [
+      {
+        src: '/gallery/pokemon-tcg/battle-arena-logs.webp',
+        alt: {
+          es: 'Arena de batalla de Pokémon TCG con panel de Match Logs en tiempo real',
+          en: 'Pokémon TCG Battle Arena with real-time Match Logs panel',
+        },
+        caption: {
+          es: 'Arena de batalla con fases de turno (DRAW, MAIN, ATTACK, BETWEEN) y registro inmutable de eventos en vivo.',
+          en: 'Battle Arena showing turn phases (DRAW, MAIN, ATTACK, BETWEEN) and the live immutable match event log.',
+        },
+      },
+      {
+        src: '/gallery/pokemon-tcg/multiplayer-sync.webp',
+        alt: {
+          es: 'Dos clientes sincronizados en una misma partida multijugador de Pokémon TCG',
+          en: 'Two browser clients synchronized in the same Pokémon TCG multiplayer match',
+        },
+        caption: {
+          es: 'Sincronización multijugador en tiempo real por WebSockets STOMP respetando la información oculta de cada jugador (RNF-05).',
+          en: 'Real-time multiplayer sync over STOMP WebSockets enforcing per-player hidden information boundaries (RNF-05).',
+        },
+      },
+      {
+        src: '/gallery/pokemon-tcg/live-chat.webp',
+        alt: {
+          es: 'Chat en vivo integrado dentro de la partida entre ambos jugadores',
+          en: 'In-match live chat running between both players',
+        },
+        caption: {
+          es: 'Chat en partida sincronizado sobre el canal de juego mientras avanzan las acciones y cambios de turno.',
+          en: 'In-match chat synced over the game channel alongside live turn transitions and card actions.',
+        },
+      },
+      {
+        src: '/gallery/pokemon-tcg/pokedex-catalog.webp',
+        alt: {
+          es: 'Catálogo interactivo de la Pokédex con 146 cartas del set XY1 y filtros',
+          en: 'Interactive Pokédex catalog displaying 146 XY1 set cards with filters',
+        },
+        caption: {
+          es: 'Pokédex interactiva con 146 cartas del set XY1 y filtros combinables desde caché local en PostgreSQL.',
+          en: 'Interactive Pokédex featuring 146 XY1 cards and composable filters served from the local PostgreSQL cache.',
+        },
+      },
+      {
+        src: '/gallery/pokemon-tcg/deck-builder.webp',
+        alt: {
+          es: 'Vista de Decks para administrar mazos de 60 cartas con validación oficial',
+          en: 'Decks view for managing 60-card decks with official rule validation',
+        },
+        caption: {
+          es: 'Administrador de mazos de 60 cartas con validación oficial de reglas antes de entrar a partida.',
+          en: '60-card Deck Builder with official ruleset validation enforced before entering a match.',
+        },
+      },
+      {
+        src: '/gallery/pokemon-tcg/online-lobby.webp',
+        alt: {
+          es: 'Lobby online con creación de salas, partidas activas y reconexión',
+          en: 'Online lobby with room creation, active matches, and reconnection controls',
+        },
+        caption: {
+          es: 'Lobby en línea con salas disponibles, partidas activas y reconexión directa al estado persistido.',
+          en: 'Online lobby with open rooms, active matches, and one-click reconnection to persisted game state.',
+        },
+      },
+    ],
     summary: {
       es: 'Versión web multijugador en tiempo real del Pokémon Trading Card Game (set XY1) desarrollada en equipo bajo Scrum. Motor de reglas autoritativo en backend aislado con patrones GoF, sincronización por WebSockets (STOMP), Deck Builder con validación oficial, ranking e historial de partidas.',
       en: 'Real-time multiplayer web edition of the Pokémon Trading Card Game (XY1 set) built by a 6-person Scrum team. Backend-authoritative rule engine isolated with GoF patterns, WebSocket (STOMP) sync, official Deck Builder validation, global rankings, and match history.',
