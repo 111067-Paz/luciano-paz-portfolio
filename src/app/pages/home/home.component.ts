@@ -13,14 +13,14 @@ import { StackSectionComponent } from './components/stack-section.component';
   template: `
     <div class="mx-auto max-w-5xl px-4 sm:px-6">
       <!-- HERO -->
-      <section class="py-16 sm:py-24" aria-labelledby="hero-heading">
-        <div class="grid items-center gap-10 lg:grid-cols-[1fr_300px] lg:gap-12">
+      <section class="pt-10 pb-14 sm:py-24" aria-labelledby="hero-heading">
+        <div class="grid items-center gap-8 lg:grid-cols-[1fr_300px] lg:gap-12">
           <div>
             <p
-              class="mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--fg-muted)]"
+              class="mb-4 inline-flex items-start gap-2 font-mono text-xs uppercase tracking-wider text-[var(--fg-muted)] sm:items-center"
             >
               <span
-                class="h-2 w-2 rounded-full bg-[var(--accent)]"
+                class="mt-1 h-2 w-2 shrink-0 rounded-full bg-[var(--accent)] sm:mt-0"
                 aria-hidden="true"
               ></span>
               <span>
@@ -35,8 +35,12 @@ import { StackSectionComponent } from './components/stack-section.component';
               {{ profile.name }}
             </h1>
 
+            @let roleParts = splitRole(i18n.pick(profile.role));
             <p class="mt-3 text-lg font-medium text-[var(--fg-muted)] sm:text-xl">
-              {{ i18n.pick(profile.role) }}
+              {{ roleParts.lead }}@if (roleParts.stack) {
+                <span class="text-[var(--fg-subtle)]"> · </span>
+                <span class="text-[var(--accent)]">{{ roleParts.stack }}</span>
+              }
             </p>
 
             <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--fg-muted)]">
@@ -233,7 +237,7 @@ import { StackSectionComponent } from './components/stack-section.component';
 
         <div class="grid gap-6 md:grid-cols-3">
           @for (pillar of profile.workPillars; track pillar.id) {
-            <article class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+            <article class="card-surface rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
               <h3 class="text-base font-semibold text-[var(--fg)]">
                 {{ i18n.pick(pillar.title) }}
               </h3>
@@ -273,7 +277,7 @@ import { StackSectionComponent } from './components/stack-section.component';
           </div>
 
           <div class="space-y-4">
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+            <div class="card-surface rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
               <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-[var(--fg-subtle)]">
                 {{ i18n.t().about.educationTitle }}
               </h3>
@@ -288,7 +292,7 @@ import { StackSectionComponent } from './components/stack-section.component';
               </p>
             </div>
 
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+            <div class="card-surface rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
               <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-[var(--fg-subtle)]">
                 {{ i18n.t().about.languagesTitle }}
               </h3>
@@ -311,7 +315,7 @@ import { StackSectionComponent } from './components/stack-section.component';
         class="border-t border-[var(--border)] py-16"
         aria-labelledby="contact-heading"
       >
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+        <div class="card-surface rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
           <h2 id="contact-heading" class="text-2xl font-semibold tracking-tight text-[var(--fg)]">
             {{ i18n.t().contact.title }}
           </h2>
@@ -401,6 +405,13 @@ export class HomeComponent {
     effect(() => {
       this.i18n.setPageTitle(this.i18n.t().seo.homeTitle);
     });
+  }
+
+  protected splitRole(role: string): { lead: string; stack: string | null } {
+    const idx = role.indexOf(' · ');
+    return idx > 0
+      ? { lead: role.slice(0, idx), stack: role.slice(idx + 3) }
+      : { lead: role, stack: null };
   }
 
   protected copyEmail(): void {

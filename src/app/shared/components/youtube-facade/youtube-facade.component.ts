@@ -53,11 +53,12 @@ function extractYoutubeId(rawUrl: string): string | null {
               <img
                 [src]="thumb"
                 [alt]="title()"
-                width="480"
-                height="360"
+                width="1280"
+                height="720"
                 loading="lazy"
                 decoding="async"
-                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                (error)="onThumbnailError()"
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
               />
             }
             <span
@@ -101,13 +102,24 @@ export class YoutubeFacadeComponent {
   readonly externalLinkLabel = input.required<string>();
 
   protected readonly playing = signal(false);
+  private readonly fallbackThumb = signal(false);
 
   protected readonly videoId = computed(() => extractYoutubeId(this.url()));
 
   protected readonly thumbnailUrl = computed(() => {
     const id = this.videoId();
-    return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+    if (!id) {
+      return null;
+    }
+    const variant = this.fallbackThumb() ? 'hqdefault.jpg' : 'maxresdefault.jpg';
+    return `https://i.ytimg.com/vi/${id}/${variant}`;
   });
+
+  protected onThumbnailError(): void {
+    if (!this.fallbackThumb()) {
+      this.fallbackThumb.set(true);
+    }
+  }
 
   protected readonly embedUrl = computed<SafeResourceUrl | null>(() => {
     const id = this.videoId();

@@ -97,10 +97,16 @@ import { YoutubeFacadeComponent } from '../../shared/components/youtube-facade/y
               @if (item.leadershipPoints?.length) {
                 <ul class="mt-4 space-y-3">
                   @for (point of item.leadershipPoints; track point.es) {
+                    @let parts = splitLead(i18n.pick(point));
                     <li
-                      class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-relaxed text-[var(--fg-muted)]"
+                      class="card-surface rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-relaxed text-[var(--fg-muted)]"
                     >
-                      {{ i18n.pick(point) }}
+                      @if (parts.lead) {
+                        <span class="font-medium text-[var(--fg)]">{{ parts.lead }}:</span>
+                        {{ parts.body }}
+                      } @else {
+                        {{ parts.body }}
+                      }
                     </li>
                   }
                 </ul>
@@ -131,7 +137,7 @@ import { YoutubeFacadeComponent } from '../../shared/components/youtube-facade/y
               <ul class="mt-4 space-y-3">
                 @for (point of item.architecture; track point.es) {
                   <li
-                    class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-relaxed text-[var(--fg-muted)]"
+                    class="card-surface rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-relaxed text-[var(--fg-muted)]"
                   >
                     {{ i18n.pick(point) }}
                   </li>
@@ -212,5 +218,12 @@ export class ProjectDetailComponent {
         this.i18n.setPageTitle(this.i18n.t().seo.notFoundTitle);
       }
     });
+  }
+
+  protected splitLead(text: string): { lead: string | null; body: string } {
+    const idx = text.indexOf(': ');
+    return idx > 0
+      ? { lead: text.slice(0, idx), body: text.slice(idx + 2) }
+      : { lead: null, body: text };
   }
 }

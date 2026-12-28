@@ -24,7 +24,7 @@ import { LanguageService } from '../../../core/services/language.service';
       <div class="grid gap-6 sm:grid-cols-2">
         @for (group of stackGroups; track group.id) {
           <div
-            class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6"
+            class="card-surface rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6"
             [class.sm:col-span-2]="$last && $even"
           >
             <h3 class="font-mono text-xs font-medium uppercase tracking-wider text-[var(--fg)]">

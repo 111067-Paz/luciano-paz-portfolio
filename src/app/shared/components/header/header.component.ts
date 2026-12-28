@@ -69,7 +69,7 @@ import { ThemeService } from '../../../core/services/theme.service';
         <div class="flex items-center gap-2">
           <!-- Language switcher ES | EN -->
           <div
-            class="inline-flex h-8 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 font-mono text-xs"
+            class="inline-flex h-9 items-center rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 font-mono text-xs md:h-8"
             role="group"
             [attr.aria-label]="i18n.t().nav.switchLanguage"
           >
@@ -100,7 +100,7 @@ import { ThemeService } from '../../../core/services/theme.service';
           <!-- Theme switcher Sun / Moon -->
           <button
             type="button"
-            class="btn-tactile flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+            class="btn-tactile flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:border-[var(--border-strong)] hover:text-[var(--fg)] md:h-8 md:w-8"
             [attr.aria-label]="
               theme.isDark() ? i18n.t().nav.toggleThemeToLight : i18n.t().nav.toggleThemeToDark
             "
@@ -148,7 +148,7 @@ import { ThemeService } from '../../../core/services/theme.service';
           <!-- Mobile menu toggle -->
           <button
             type="button"
-            class="btn-tactile flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] md:hidden"
+            class="btn-tactile flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:text-[var(--fg)] md:hidden"
             [attr.aria-expanded]="mobileMenuOpen()"
             [attr.aria-label]="
               mobileMenuOpen() ? i18n.t().nav.closeMenu : i18n.t().nav.openMenu

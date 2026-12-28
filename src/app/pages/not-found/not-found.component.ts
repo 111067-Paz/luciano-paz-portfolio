@@ -20,7 +20,7 @@ import { LanguageService } from '../../core/services/language.service';
       </p>
       <a
         routerLink="/"
-        class="btn-tactile mt-8 inline-flex items-center rounded-lg bg-[var(--btn-primary-bg)] px-4 py-2.5 text-sm font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
+        class="btn-tactile mt-8 inline-flex h-10 items-center justify-center rounded-lg border border-transparent bg-[var(--btn-primary-bg)] px-4 text-sm font-medium leading-none text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
       >
         {{ i18n.t().notFound.backHome }}
       </a>
