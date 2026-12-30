@@ -27,7 +27,10 @@ export const PROFILE_DATA: ProfileData = {
   githubUrl: 'https://github.com/111067-Paz',
   githubHandle: '111067-Paz',
   linkedinUrl: 'https://www.linkedin.com/in/luciano-paz-7b6234249/',
-  cvUrl: null,
+  cvUrl: {
+    es: '/cv/Luciano-Brandon-Paz-CV-ES.pdf',
+    en: '/cv/Luciano-Brandon-Paz-CV-EN.pdf',
+  },
   photoUrl: '/photo.webp',
   education: {
     degree: {

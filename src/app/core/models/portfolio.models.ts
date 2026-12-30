@@ -72,8 +72,8 @@ export interface ProfileData {
   readonly githubUrl: string;
   readonly githubHandle: string;
   readonly linkedinUrl: string;
-  /** Set to '/assets/cv/Luciano-Paz-CV.pdf' once your updated PDF is ready. */
-  readonly cvUrl: string | null;
+  /** Set to localized PDF paths under '/cv/' when resumes are available. */
+  readonly cvUrl: LocalizedText | null;
   /** Set to '/assets/photo.webp' once you add your portrait photo. */
   readonly photoUrl: string | null;
   readonly education: {

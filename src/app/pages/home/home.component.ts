@@ -50,7 +50,7 @@ import { StackSectionComponent } from './components/stack-section.component';
             <div class="mt-8 flex flex-wrap items-center gap-3">
               @if (profile.cvUrl) {
                 <a
-                  [href]="profile.cvUrl"
+                  [href]="i18n.pick(profile.cvUrl)"
                   download
                   class="btn-tactile inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-transparent bg-[var(--btn-primary-bg)] px-4 text-sm font-medium leading-none text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
                 >
@@ -62,7 +62,7 @@ import { StackSectionComponent } from './components/stack-section.component';
                 [href]="profile.githubUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-tactile inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-transparent bg-[var(--btn-primary-bg)] px-4 text-sm font-medium leading-none text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
+                class="btn-tactile inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium leading-none text-[var(--fg)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
               >
                 GitHub
                 <span aria-hidden="true">↗</span>

@@ -14,7 +14,7 @@ describe('HomeComponent', () => {
     }).compileComponents();
   });
 
-  it('should render verified profile name, webp portrait, both featured projects, and hide CV button when cvUrl is null', () => {
+  it('should render verified profile name, webp portrait, both featured projects, and Spanish CV download link', () => {
     const i18n = TestBed.inject(LanguageService);
     i18n.setLanguage('es');
 
@@ -26,7 +26,11 @@ describe('HomeComponent', () => {
     expect(el.querySelector('img')?.getAttribute('src')).toBe('/photo.webp');
     expect(el.textContent).toContain('AulaQuest');
     expect(el.textContent).toContain('Pokémon TCG Fullstack');
-    expect(el.textContent).not.toContain('Descargar CV');
+    const cvLink = Array.from(el.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Descargar CV'),
+    );
+    expect(cvLink?.getAttribute('href')).toBe('/cv/Luciano-Brandon-Paz-CV-ES.pdf');
+    expect(cvLink?.hasAttribute('download')).toBe(true);
     expect(el.textContent).toContain('pazluciano817@gmail.com');
   });
 
@@ -44,6 +48,10 @@ describe('HomeComponent', () => {
 
     const el = fixture.nativeElement as HTMLElement;
 
+    const cvLink = Array.from(el.querySelectorAll('a')).find((a) =>
+      a.textContent?.includes('Download Resume'),
+    );
+    expect(cvLink?.getAttribute('href')).toBe('/cv/Luciano-Brandon-Paz-CV-EN.pdf');
     expect(el.textContent).toContain('Featured Projects');
     expect(el.textContent).toContain('How I Work');
     expect(el.textContent).toContain('Stack & Skills');
