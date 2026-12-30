@@ -26,6 +26,15 @@ describe('HomeComponent', () => {
     expect(el.querySelector('img')?.getAttribute('src')).toBe('/photo.webp');
     expect(el.textContent).toContain('AulaQuest');
     expect(el.textContent).toContain('Pokémon TCG Fullstack');
+    expect(el.textContent).toContain('Otros proyectos y trayectoria académica');
+    expect(el.textContent).toContain('TEG: Táctica y Estrategia de la Guerra');
+    expect(el.textContent).toContain('El Estanciero (Motor en Java)');
+    expect(el.textContent).toContain('Colección de Prácticas (Prog. III)');
+    const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href') ?? '');
+    expect(hrefs).toContain('https://github.com/111067-Paz/teg-strategy-backend');
+    expect(hrefs).toContain('https://github.com/111067-Paz/teg-strategy-frontend');
+    expect(hrefs).toContain('https://github.com/111067-Paz/estanciero-java-game');
+    expect(hrefs).toContain('https://github.com/111067-Paz/utn-prog3-practice');
     const cvLink = Array.from(el.querySelectorAll('a')).find((a) =>
       a.textContent?.includes('Descargar CV'),
     );
@@ -53,6 +62,10 @@ describe('HomeComponent', () => {
     );
     expect(cvLink?.getAttribute('href')).toBe('/cv/Luciano-Brandon-Paz-CV-EN.pdf');
     expect(el.textContent).toContain('Featured Projects');
+    expect(el.textContent).toContain('More Projects & Coursework');
+    expect(el.textContent).toContain('TEG: Strategy Board Game');
+    expect(el.textContent).toContain('El Estanciero (Java Game Engine)');
+    expect(el.textContent).toContain('Programming III Practice Collection');
     expect(el.textContent).toContain('How I Work');
     expect(el.textContent).toContain('Stack & Skills');
     expect(el.textContent).toContain('Cross-Team Communication');

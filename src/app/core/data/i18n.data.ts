@@ -21,6 +21,8 @@ export interface UiDictionary {
   readonly projects: {
     readonly title: string;
     readonly subtitle: string;
+    readonly additionalTitle: string;
+    readonly additionalSubtitle: string;
     readonly viewCaseStudy: string;
     readonly backToProjects: string;
     readonly sections: {
@@ -100,6 +102,9 @@ export const UI_DICTIONARY: Readonly<Record<Language, UiDictionary>> = {
     projects: {
       title: 'Proyectos Destacados',
       subtitle: 'Proyectos desarrollados en equipo con código público e historial verificable.',
+      additionalTitle: 'Otros proyectos y trayectoria académica',
+      additionalSubtitle:
+        'Repositorios públicos sanitizados que muestran la evolución de mi formación en la UTN FRC (2024 a 2025).',
       viewCaseStudy: 'Ver caso de estudio',
       backToProjects: 'Volver a proyectos',
       sections: {
@@ -177,6 +182,9 @@ export const UI_DICTIONARY: Readonly<Record<Language, UiDictionary>> = {
     projects: {
       title: 'Featured Projects',
       subtitle: 'Team projects with public source code and verifiable commit history.',
+      additionalTitle: 'More Projects & Coursework',
+      additionalSubtitle:
+        'Sanitized public repositories tracing my coursework progression at UTN FRC (2024 to 2025).',
       viewCaseStudy: 'Read case study',
       backToProjects: 'Back to projects',
       sections: {

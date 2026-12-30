@@ -1,4 +1,4 @@
-import { ProjectCaseStudy } from '../models/portfolio.models';
+import { AdditionalProject, ProjectCaseStudy } from '../models/portfolio.models';
 
 export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
   {
@@ -268,6 +268,83 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
       {
         es: 'Gates automáticos de cobertura JaCoCo (≥ 80 % global, ≥ 90 % en motor/reglas) y suite de pruebas automatizadas sobre el backend y frontend.',
         en: 'Automated JaCoCo coverage gates (≥ 80% global, ≥ 90% core rule engine) and automated test suite across backend and frontend.',
+      },
+    ],
+  },
+];
+
+export const ADDITIONAL_PROJECTS_DATA: readonly AdditionalProject[] = [
+  {
+    id: 'teg-strategy',
+    badge: {
+      es: '2025 · UTN FRC · Equipo de 6',
+      en: '2025 · UTN FRC · 6-Person Team',
+    },
+    title: {
+      es: 'TEG: Táctica y Estrategia de la Guerra',
+      en: 'TEG: Strategy Board Game',
+    },
+    summary: {
+      es: 'Versión web del clásico juego de estrategia sobre un mapa de 50 países: turnos, combates, reagrupamiento de ejércitos, objetivos secretos y bots. Fui el principal contribuidor tanto en la API REST en Spring Boot como en el cliente en Angular.',
+      en: 'Web adaptation of the classic 50-country strategy board game with turns, combat, troop regrouping, secret objectives, and AI bots. Top contributor across both the Spring Boot REST API and the Angular client.',
+    },
+    stack: ['Java 17', 'Spring Boot 3', 'Angular 19', 'Tailwind CSS', 'SQL Server', 'JUnit 5'],
+    links: [
+      {
+        label: { es: 'Backend', en: 'Backend' },
+        url: 'https://github.com/111067-Paz/teg-strategy-backend',
+        kind: 'repo',
+      },
+      {
+        label: { es: 'Frontend', en: 'Frontend' },
+        url: 'https://github.com/111067-Paz/teg-strategy-frontend',
+        kind: 'repo',
+      },
+    ],
+  },
+  {
+    id: 'estanciero-java',
+    badge: {
+      es: '2024 · UTN FRC · Java & Hibernate',
+      en: '2024 · UTN FRC · Java & Hibernate',
+    },
+    title: {
+      es: 'El Estanciero (Motor en Java)',
+      en: 'El Estanciero (Java Game Engine)',
+    },
+    summary: {
+      es: 'Adaptación en Java 17 del clásico juego argentino de propiedades y finanzas: tablero, compras, mejoras, banco, cartas de eventos, persistencia con Hibernate/PostgreSQL y 43 archivos de pruebas unitarias. Principal contribuidor del equipo.',
+      en: 'Java 17 adaptation of the classic Argentine property and finance board game: board mechanics, property upgrades, banking, event cards, Hibernate/PostgreSQL persistence, and 43 unit test files. Top team contributor.',
+    },
+    stack: ['Java 17', 'Maven', 'Hibernate', 'PostgreSQL', 'JUnit 5'],
+    links: [
+      {
+        label: { es: 'Repositorio', en: 'Repository' },
+        url: 'https://github.com/111067-Paz/estanciero-java-game',
+        kind: 'repo',
+      },
+    ],
+  },
+  {
+    id: 'utn-prog3-practice',
+    badge: {
+      es: '2025 · UTN FRC · 5 Ejercicios Curados',
+      en: '2025 · UTN FRC · 5 Curated Exercises',
+    },
+    title: {
+      es: 'Colección de Prácticas (Prog. III)',
+      en: 'Programming III Practice Collection',
+    },
+    summary: {
+      es: 'Monorepo con 5 ejercicios completos de Programación III: motor de Póker en Java con pruebas automatizadas, API REST + cliente Angular de verdulería, gestor full-stack de turnos médicos y Batalla Naval en JavaScript.',
+      en: 'Curated monorepo with 5 completed Programming III exercises: Java Poker engine with automated tests, Spring Boot + Angular produce store pair, full-stack clinic appointment manager, and JavaScript Naval Battle.',
+    },
+    stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'JavaScript', 'JUnit 5'],
+    links: [
+      {
+        label: { es: 'Repositorio', en: 'Repository' },
+        url: 'https://github.com/111067-Paz/utn-prog3-practice',
+        kind: 'repo',
       },
     ],
   },

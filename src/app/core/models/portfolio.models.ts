@@ -48,6 +48,15 @@ export interface ProjectCaseStudy {
   }[];
 }
 
+export interface AdditionalProject {
+  readonly id: string;
+  readonly title: LocalizedText;
+  readonly badge: LocalizedText;
+  readonly summary: LocalizedText;
+  readonly stack: readonly string[];
+  readonly links: readonly ProjectLink[];
+}
+
 export interface WorkPillar {
   readonly id: string;
   readonly title: LocalizedText;

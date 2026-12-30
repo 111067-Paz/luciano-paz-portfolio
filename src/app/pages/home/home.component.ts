@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PROFILE_DATA } from '../../core/data/profile.data';
-import { PROJECTS_DATA } from '../../core/data/projects.data';
+import { ADDITIONAL_PROJECTS_DATA, PROJECTS_DATA } from '../../core/data/projects.data';
 import { ClipboardService } from '../../core/services/clipboard.service';
 import { LanguageService } from '../../core/services/language.service';
 import { StackSectionComponent } from './components/stack-section.component';
@@ -218,6 +218,61 @@ import { StackSectionComponent } from './components/stack-section.component';
             </article>
           }
         </div>
+
+        <div class="mt-12" aria-labelledby="additional-projects-heading">
+          <h3
+            id="additional-projects-heading"
+            class="text-lg font-semibold tracking-tight text-[var(--fg)]"
+          >
+            {{ i18n.t().projects.additionalTitle }}
+          </h3>
+          <p class="mt-1.5 text-sm text-[var(--fg-muted)]">
+            {{ i18n.t().projects.additionalSubtitle }}
+          </p>
+
+          <div class="mt-6 grid gap-5 md:grid-cols-3">
+            @for (project of additionalProjects; track project.id) {
+              <article
+                class="card-interactive flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
+              >
+                <div>
+                  <p class="font-mono text-xs text-[var(--fg-subtle)]">
+                    {{ i18n.pick(project.badge) }}
+                  </p>
+                  <h4 class="mt-2 text-base font-semibold tracking-tight text-[var(--fg)]">
+                    {{ i18n.pick(project.title) }}
+                  </h4>
+                  <p class="mt-2.5 text-sm leading-relaxed text-[var(--fg-muted)]">
+                    {{ i18n.pick(project.summary) }}
+                  </p>
+
+                  <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tech stack">
+                    @for (tech of project.stack; track tech) {
+                      <li
+                        class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-mono text-xs text-[var(--fg-muted)]"
+                      >
+                        {{ tech }}
+                      </li>
+                    }
+                  </ul>
+                </div>
+
+                <div class="mt-5 flex flex-wrap items-center gap-4 border-t border-[var(--border)] pt-3.5">
+                  @for (link of project.links; track link.url) {
+                    <a
+                      [href]="link.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-xs font-medium text-[var(--fg)] transition-colors hover:text-[var(--accent)]"
+                    >
+                      {{ i18n.pick(link.label) }} ↗
+                    </a>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        </div>
       </section>
 
       <!-- HOW I WORK -->
@@ -398,6 +453,7 @@ import { StackSectionComponent } from './components/stack-section.component';
 export class HomeComponent {
   protected readonly profile = PROFILE_DATA;
   protected readonly projects = PROJECTS_DATA;
+  protected readonly additionalProjects = ADDITIONAL_PROJECTS_DATA;
   protected readonly i18n = inject(LanguageService);
   protected readonly clipboard = inject(ClipboardService);
 
