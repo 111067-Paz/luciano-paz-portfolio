@@ -57,15 +57,14 @@ export const STACK_DATA: readonly StackGroup[] = [
       en: 'DevOps, Observability & Quality',
     },
     items: [
-      'Docker & Distroless',
-      'CI/CD (GitHub Actions, Blue-Green, Canary)',
+      'Docker',
+      'CI/CD (GitHub Actions)',
       {
         es: 'Observabilidad (Logs, Métricas, Trazas, Actuator)',
         en: 'Observability (Logs, Metrics, Traces, Actuator)',
       },
       'JUnit 5, Mockito & Testcontainers',
       'JaCoCo',
-      'Vitest & Playwright',
       'Git, GitHub & Postman',
     ],
   },

@@ -60,8 +60,8 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
         en: 'Cross-team communication & microservice contracts: because Backoffice acts as a cross-cutting consumer of the platform\'s sibling microservices (reporting, auditing, risk alerts, and parameter catalog), continuous alignment across teams was essential. I served as technical liaison with Users/Gateway, Courses, Challenges, LLM Engine, Bank, Roadmap, and Notifications to manage dependencies, anticipate breaking changes, and design/sign off HTTP and Kafka event contracts (snake_case standardization, dynamic parameter catalog, and M2M facade over the LLM service).',
       },
       {
-        es: 'Control de calidad, QA y auditoría: principal revisor de Pull Requests del equipo (backend y frontend), control de entregables y gates automáticos (Checkstyle, PMD, JaCoCo ≥ 90 %, Vitest, Playwright) y conducción de una auditoría funcional en 5 fases que resolvió defectos críticos en multi-tenancy, RLS, SQL y Kafka.',
-        en: 'Quality control, QA & auditing: primary Pull Request reviewer across backend and frontend, enforcing automated quality gates (Checkstyle, PMD, JaCoCo ≥ 90%, Vitest, Playwright) and leading a 5-phase functional audit that resolved critical defects in multi-tenancy, RLS, SQL, and Kafka.',
+        es: 'Control de calidad, QA y auditoría: principal revisor de Pull Requests del equipo (backend y frontend), control de entregables y gates automáticos (Checkstyle, PMD y JaCoCo ≥ 90 %) y conducción de una auditoría funcional en 5 fases que resolvió defectos críticos en multi-tenancy, RLS, SQL y Kafka.',
+        en: 'Quality control, QA & auditing: primary Pull Request reviewer across backend and frontend, enforcing automated quality gates (Checkstyle, PMD, and JaCoCo ≥ 90%) and leading a 5-phase functional audit that resolved critical defects in multi-tenancy, RLS, SQL, and Kafka.',
       },
       {
         es: 'Versionado, redeploy local con Docker y documentación técnica: preparación, estabilización y publicación de versiones del microservicio (v2.0.0 a v3.2.0), mantenimiento y redeploy del servicio levantado en local desde Docker Compose integrado al entorno compartido vía VPN (Tailscale), y documentación de arquitectura y contratos.',
@@ -96,8 +96,8 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
         en: 'Asynchronous integration over Apache Kafka using the Transactional Outbox Pattern to ensure consistency between DB writes and published events.',
       },
       {
-        es: 'Pruebas automatizadas con JUnit 5, Mockito, Testcontainers, WireMock, JaCoCo (≥ 90 %), Vitest y Playwright, más empaquetado con Docker Distroless.',
-        en: 'Automated testing with JUnit 5, Mockito, Testcontainers, WireMock, JaCoCo (≥ 90%), Vitest, and Playwright, packaged with Docker Distroless.',
+        es: 'Pruebas automatizadas con JUnit 5, Mockito, Testcontainers, WireMock y JaCoCo (≥ 90 %), más empaquetado con Docker.',
+        en: 'Automated testing with JUnit 5, Mockito, Testcontainers, WireMock, and JaCoCo (≥ 90%), packaged with Docker.',
       },
     ],
     presentations: [
@@ -221,7 +221,7 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
       'WebSockets STOMP',
       'Angular 20',
       'PostgreSQL',
-      'Playwright',
+      'JUnit 5 / JaCoCo',
     ],
     links: [
       {
@@ -266,8 +266,8 @@ export const PROJECTS_DATA: readonly ProjectCaseStudy[] = [
         en: 'Concurrency protection via JPA Optimistic Locking (@Version) on Match and GameSnapshot to prevent race conditions on simultaneous actions.',
       },
       {
-        es: 'Gates automáticos de cobertura JaCoCo (≥ 80 % global, ≥ 90 % en motor/reglas) y suite E2E con Playwright ejecutada contra backend y frontend reales.',
-        en: 'Automated JaCoCo coverage gates (≥ 80% global, ≥ 90% core rule engine) and end-to-end Playwright suite running against live backend and frontend servers.',
+        es: 'Gates automáticos de cobertura JaCoCo (≥ 80 % global, ≥ 90 % en motor/reglas) y suite de pruebas automatizadas sobre el backend y frontend.',
+        en: 'Automated JaCoCo coverage gates (≥ 80% global, ≥ 90% core rule engine) and automated test suite across backend and frontend.',
       },
     ],
   },
