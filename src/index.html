@@ -2,7 +2,7 @@
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="utf-8" />
-  <title>Luciano Paz — Desarrollador Full-Stack · Java / Spring Boot & Angular</title>
+  <title>Luciano Paz - Desarrollador Full-Stack · Java / Spring Boot & Angular</title>
   <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta
@@ -13,9 +13,13 @@
   <meta name="theme-color" content="#0E1012" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#F9F8F6" media="(prefers-color-scheme: light)" />
 
+  <link rel="canonical" href="https://luciano-paz-portfolio.vercel.app/" />
+
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Luciano Paz — Desarrollador Full-Stack · Java / Spring Boot & Angular" />
+  <meta property="og:url" content="https://luciano-paz-portfolio.vercel.app/" />
+  <meta property="og:image" content="https://luciano-paz-portfolio.vercel.app/aulaquest-portada.webp" />
+  <meta property="og:title" content="Luciano Paz - Desarrollador Full-Stack · Java / Spring Boot & Angular" />
   <meta
     property="og:description"
     content="Aplicaciones web y microservicios en Java 21, Spring Boot y Angular moderno. Proyectos verificables: AulaQuest (Backoffice) y Pokémon TCG Fullstack."
@@ -34,19 +38,8 @@
     rel="stylesheet"
   />
 
-  <!-- FOUC-free theme initialization -->
-  <script>
-    (function () {
-      try {
-        var stored = localStorage.getItem('lp-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'dark');
-        document.documentElement.classList.toggle('dark', theme === 'dark');
-      } catch (e) {
-        document.documentElement.classList.add('dark');
-      }
-    })();
-  </script>
+  <!-- FOUC-free theme initialization (external file for strict CSP script-src 'self') -->
+  <script src="/theme-init.js"></script>
 
   <!-- Structured Data (JSON-LD Person) -->
   <script type="application/ld+json">
@@ -54,6 +47,7 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Luciano Paz",
+      "url": "https://luciano-paz-portfolio.vercel.app/",
       "jobTitle": "Full-Stack Developer (Java / Spring Boot & Angular)",
       "email": "mailto:pazluciano817@gmail.com",
       "address": {
@@ -64,7 +58,7 @@
       },
       "alumniOf": {
         "@type": "CollegeOrUniversity",
-        "name": "Universidad Tecnológica Nacional — Facultad Regional Córdoba (UTN FRC)"
+        "name": "Universidad Tecnológica Nacional - Facultad Regional Córdoba (UTN FRC)"
       },
       "sameAs": [
         "https://github.com/111067-Paz",
