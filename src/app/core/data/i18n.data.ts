@@ -67,6 +67,15 @@ export interface UiDictionary {
   };
   readonly footer: {
     readonly builtWith: string;
+    readonly colophonLabel: string;
+    readonly authorshipTitle: string;
+    readonly authorshipBody: string;
+    readonly privacyTitle: string;
+    readonly privacyBody: string;
+    readonly creditsTitle: string;
+    readonly creditsLead: string;
+    readonly creditsMusicLabel: string;
+    readonly creditsSfx: string;
   };
   readonly notFound: {
     readonly code: string;
@@ -149,6 +158,17 @@ export const UI_DICTIONARY: Readonly<Record<Language, UiDictionary>> = {
     },
     footer: {
       builtWith: 'Construido con Angular 22',
+      colophonLabel: 'Autoría, privacidad y créditos',
+      authorshipTitle: 'Autoría y marcas',
+      authorshipBody:
+        'AulaQuest, Pokémon TCG, TEG y El Estanciero fueron hechos en equipo en la UTN FRC y pertenecen a todos sus integrantes. Pokémon y sus cartas son propiedad de Nintendo, Creatures Inc. y GAME FREAK inc. Son proyectos académicos sin fines comerciales ni relación con esas empresas.',
+      privacyTitle: 'Privacidad y seguridad',
+      privacyBody:
+        'Esta página es estática, sin formularios, cookies, analítica ni servidor propio. No recopila datos personales y solo guarda idioma y tema en tu navegador (localStorage). Los videos de YouTube usan youtube-nocookie.com y se cargan recién cuando haces clic, bajo una política CSP estricta.',
+      creditsTitle: 'Créditos y licencias',
+      creditsLead: 'El código del portafolio está bajo licencia MIT.',
+      creditsMusicLabel: 'Música del video demo de Pokémon TCG: Sascha Ende,',
+      creditsSfx: 'Efectos de sonido: Kenney (CC0).',
     },
     notFound: {
       code: '404',
@@ -229,6 +249,17 @@ export const UI_DICTIONARY: Readonly<Record<Language, UiDictionary>> = {
     },
     footer: {
       builtWith: 'Built with Angular 22',
+      colophonLabel: 'Authorship, privacy, and credits',
+      authorshipTitle: 'Authorship and trademarks',
+      authorshipBody:
+        'AulaQuest, Pokémon TCG, TEG, and El Estanciero were built as team projects at UTN FRC and belong to everyone who worked on them. Pokémon and its cards belong to Nintendo, Creatures Inc., and GAME FREAK inc. These are academic projects with no commercial use or affiliation.',
+      privacyTitle: 'Privacy and security',
+      privacyBody:
+        'This site is static, with no forms, cookies, analytics, or backend. It collects no personal data and only stores your language and theme locally in localStorage. YouTube embeds use youtube-nocookie.com and only load when you click play, under a strict CSP.',
+      creditsTitle: 'Credits and licenses',
+      creditsLead: 'Portfolio source code is under the MIT license.',
+      creditsMusicLabel: 'Pokémon TCG demo video music: Sascha Ende,',
+      creditsSfx: 'Sound effects: Kenney (CC0).',
     },
     notFound: {
       code: '404',
